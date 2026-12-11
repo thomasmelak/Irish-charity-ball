@@ -27,6 +27,6 @@
 </footer>
 
 <div class="book-bar">
-	<span>{event.dateLabel}, {event.venue}</span>
-	<a class="btn btn-gold btn-small" href={resolve("/tickets")}>Book tickets</a>
+	<span>20 March 2027<br />{event.venue}</span>
+	<a class="btn btn-saffron btn-small" href={resolve("/tickets")}>Book tickets</a>
 </div>

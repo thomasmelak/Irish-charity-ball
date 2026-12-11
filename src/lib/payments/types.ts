@@ -7,6 +7,8 @@ export type Order = PricedOrder & {
 	reference: string;
 	buyer: Buyer;
 	provider: string;
+	/** Seating preference picked on the ballroom plan, e.g. "Table 12, seat 4". Confirmed by the committee. */
+	seating?: string;
 	createdAt: string;
 };
 

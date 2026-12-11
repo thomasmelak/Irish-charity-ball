@@ -47,6 +47,7 @@
 				<dl class="order-lines">
 					<dt>Order reference</dt><dd>{order.reference}</dd>
 					<dt>Tickets</dt><dd>{order.description} ({order.seats} {order.seats === 1 ? 'seat' : 'seats'})</dd>
+					{#if order.seating}<dt>Seating request</dt><dd>{order.seating}</dd>{/if}
 					<dt>Total</dt><dd>{formatMoney(order.total, order.currency)}</dd>
 					<dt>Name</dt><dd>{order.buyer.name}</dd>
 					<dt>When</dt><dd>{event.dateLabel}, {event.venue}</dd>
@@ -55,8 +56,8 @@
 		{/if}
 
 		<div class="cta-row" style="margin-top:24px">
-			{#if status === 'failed' || status === 'cancelled'}<a class="btn btn-green" href={resolve('/tickets')}>Try again</a>{/if}
-			<a class="btn btn-quiet" href={resolve('/')}>Back to the ball</a>
+			{#if status === 'failed' || status === 'cancelled'}<a class="btn btn-emerald" href={resolve('/tickets')}>Try again</a>{/if}
+			<a class="btn btn-plain" href={resolve('/')}>Back to the ball</a>
 		</div>
 	</div>
 </section>

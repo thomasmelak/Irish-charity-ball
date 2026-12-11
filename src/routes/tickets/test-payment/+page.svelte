@@ -40,9 +40,9 @@
 					<dt>Name</dt><dd>{order.buyer.name}</dd>
 				</dl>
 				<div class="cta-row">
-					<button class="btn btn-green" onclick={() => finish('paid')}>Pay (test)</button>
-					<button class="btn btn-quiet" onclick={() => finish('failed')}>Decline payment (test)</button>
-					<button class="btn btn-quiet" onclick={() => finish('cancelled')}>Cancel</button>
+					<button class="btn btn-emerald" onclick={() => finish('paid')}>Pay (test)</button>
+					<button class="btn btn-plain" onclick={() => finish('failed')}>Decline payment (test)</button>
+					<button class="btn btn-plain" onclick={() => finish('cancelled')}>Cancel</button>
 				</div>
 			{/if}
 		</div>

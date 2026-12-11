@@ -12,6 +12,6 @@
 		<a class="link" href={resolve('/stories')}>Ireland &amp; Ethiopia</a>
 		<a class="link" href={resolve('/') + '#sponsor'}>Sponsor</a>
 		<a class="link" href={resolve('/') + '#news'}>News</a>
-		<a class="btn btn-gold btn-small" href={resolve('/tickets')}>Book tickets</a>
+		<a class="btn btn-saffron btn-small" href={resolve('/tickets')}>Book tickets</a>
 	</div>
 </nav>
