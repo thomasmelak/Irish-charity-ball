@@ -10,8 +10,8 @@ export function makeReference(random: () => number = Math.random) {
 	return `ICB27-${s}`;
 }
 
-export function createOrder(req: OrderRequest, buyer: Buyer, provider: string): Order {
-	return { ...priceOrder(req), reference: makeReference(), buyer, provider, createdAt: new Date().toISOString() };
+export function createOrder(req: OrderRequest, buyer: Buyer, provider: string, seating?: string): Order {
+	return { ...priceOrder(req), reference: makeReference(), buyer, provider, seating, createdAt: new Date().toISOString() };
 }
 
 /**

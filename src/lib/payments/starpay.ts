@@ -29,6 +29,7 @@ export const starpayProvider: PaymentProvider = {
 				quantity: order.quantity,
 				currency: order.currency,
 				buyer: order.buyer,
+				seating: order.seating,
 				returnUrl: urls.returnUrl,
 				cancelUrl: urls.cancelUrl
 			})

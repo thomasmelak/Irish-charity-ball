@@ -25,8 +25,8 @@
 		{#if s.pending && isDraft()}<p><span class="ph">{s.pending}</span></p>{/if}
 		<Sources sources={s.sources} />
 		<div class="cta-row">
-			<a class="btn btn-green" href={resolve('/tickets')}>Book your tickets</a>
-			<a class="btn btn-quiet" href={resolve('/stories/[slug]', { slug: data.next.slug })}>Next story: {data.next.title}</a>
+			<a class="btn btn-emerald" href={resolve('/tickets')}>Book your tickets</a>
+			<a class="btn btn-plain" href={resolve('/stories/[slug]', { slug: data.next.slug })}>Next story: {data.next.title}</a>
 		</div>
 	</div>
 </article>

@@ -47,7 +47,7 @@
 				</p>
 			</div>
 			<a
-				class="btn btn-gold"
+				class="btn btn-saffron"
 				href={event.sponsorshipEmail ? `mailto:${event.sponsorshipEmail}?subject=Sponsoring the Irish Charity Ball 2027` : event.instagram.url}
 				>Become a sponsor</a
 			>

@@ -21,10 +21,14 @@
 	let organisation = $state('');
 	let busy = $state(false);
 	let error = $state('');
+	let seating = $state('');
 
 	onMount(() => {
 		const t = page.url.searchParams.get('type');
 		if (t === 'individual' || t === 'table') ticketType = t;
+		const table = page.url.searchParams.get('table');
+		const seat = page.url.searchParams.get('seat');
+		if (table && /^\d{1,3}$/.test(table)) seating = seat && /^\d{1,2}$/.test(seat) ? `Table ${table}, seat ${seat}` : `Table ${table}`;
 	});
 
 	const type = $derived(ticketTypes.find((t) => t.id === ticketType)!);
@@ -42,7 +46,8 @@
 			const order = createOrder(
 				{ ticketType, quantity, currency },
 				{ name: name.trim(), email: email.trim(), phone: phone.trim(), organisation: organisation.trim() || undefined },
-				provider.id
+				provider.id,
+				seating || undefined
 			);
 			saveOrder(order);
 			const origin = config.siteUrl || location.origin;
@@ -128,6 +133,13 @@
 					<input id="org" autocomplete="organization" bind:value={organisation} />
 				</div>
 
+				{#if seating}
+					<p class="notice">
+						Seating request: <strong>{seating}</strong>. The committee confirms seating before the night.
+						<button type="button" class="linkish" onclick={() => (seating = '')}>Remove</button>
+					</p>
+				{/if}
+
 				<div class="summary">
 					<span>{seats} {seats === 1 ? 'seat' : 'seats'}</span>
 					<strong>{formatMoney(total, currency)}</strong>
@@ -135,7 +147,7 @@
 
 				{#if error}<p class="field err" role="alert">{error}. Please try again, or book in person.</p>{/if}
 
-				<button class="btn btn-green" type="submit" disabled={busy}>{busy ? 'Opening payment…' : `Pay ${formatMoney(total, currency)}`}</button>
+				<button class="btn btn-emerald" type="submit" disabled={busy}>{busy ? 'Opening payment…' : `Pay ${formatMoney(total, currency)}`}</button>
 				<p class="hint">{provider.description}</p>
 			</form>
 		{/if}

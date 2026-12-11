@@ -20,24 +20,24 @@
 		<div class="tickets-grid">
 			{#each ticketTypes as t}
 				<article class="ticket" class:feature={!!t.label}>
-					{#if t.label}<span class="tag">{t.label}</span>{/if}
-					<h3>{t.name}</h3>
-					<p class="price">
-						{#if t.priceTbc && isDraft()}<span class="ph">{formatMoney(t.price.USD, 'USD')}</span>{:else}{formatMoney(
-								t.price.USD,
-								'USD'
-							)}{/if}
-						<small>or {formatMoney(t.price.ETB, 'ETB')}</small>
-					</p>
-					<ul>
-						{#each t.perks as p}<li>{p}</li>{/each}
-					</ul>
-					<div>
+					<div class="ticket-main">
+						{#if t.label}<p class="tag">{t.label}</p>{/if}
+						<h3>{t.name}</h3>
+						<ul>
+							{#each t.perks as p}<li>{p}</li>{/each}
+						</ul>
 						{#if event.onlineSalesOpen}
-							<a class="btn btn-green" href={resolve("/tickets") + `?type=${t.id}`}>{t.cta}</a>
+							<a class="btn btn-emerald" href={resolve("/tickets") + `?type=${t.id}`}>{t.cta}</a>
 						{:else}
 							<span class="soon">Online sales open in January</span>
 						{/if}
+					</div>
+					<div class="ticket-stub">
+						<p class="price">
+							{#if t.priceTbc && isDraft()}<span class="ph">{formatMoney(t.price.ETB, 'ETB')}</span>{:else}{formatMoney(t.price.ETB, 'ETB')}{/if}
+						</p>
+						<p class="price-alt">or {formatMoney(t.price.USD, 'USD')}</p>
+						<p class="stub-date">20 March 2027</p>
 					</div>
 				</article>
 			{/each}
@@ -86,7 +86,7 @@
 	}
 	summary {
 		cursor: pointer;
-		color: var(--green);
+		color: var(--emerald);
 		font-weight: 600;
 	}
 </style>

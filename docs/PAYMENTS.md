@@ -42,6 +42,7 @@ Content-Type: application/json
   "quantity": 1,
   "currency": "ETB",
   "buyer": { "name": "...", "email": "...", "phone": "...", "organisation": "..." },
+  "seating": "Table 12, seat 4",
   "returnUrl": "https://.../tickets/confirmation?ref=ICB27-7K3QD",
   "cancelUrl": "https://.../tickets/confirmation?ref=ICB27-7K3QD&status=cancelled"
 }

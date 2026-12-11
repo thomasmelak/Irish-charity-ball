@@ -12,6 +12,6 @@
 			Join us on {event.dateLabel} at the {event.venue}, and help us make this the biggest year yet for
 			<Tbc value={event.charityPartner} fallback="this year’s charity partner" />.
 		</p>
-		<a class="btn btn-gold" href={resolve("/tickets")}>Book your tickets</a>
+		<a class="btn btn-saffron" href={resolve("/tickets")}>Book your tickets</a>
 	</div>
 </section>
