@@ -16,7 +16,7 @@
 		</div>
 
 		<StoryScrubber />
-		<p class="fact-note">Every story is drawn from academic, museum or Irish government sources, linked under each one.</p>
+		<p class="fact-note">Every story is drawn from academic, museum or government sources, linked under each one.</p>
 
 		<div class="share">
 			<div>

@@ -7,5 +7,5 @@ export function load({ params }) {
 	const story = storyBySlug(params.slug);
 	if (!story) error(404, 'Story not found');
 	const i = stories.indexOf(story);
-	return { story, next: stories[(i + 1) % stories.length] };
+	return { story, prev: stories[i - 1] ?? null, next: stories[i + 1] ?? null };
 }

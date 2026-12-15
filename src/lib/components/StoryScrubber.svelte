@@ -135,7 +135,8 @@
 		transform: translateX(-100%);
 	}
 	.stops button {
-		background: none;
+		position: relative;
+		background: var(--emerald);
 		border: 0;
 		padding: 4px;
 		font: 500 0.82rem/1.2 var(--body);
