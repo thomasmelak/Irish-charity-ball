@@ -9,24 +9,43 @@
 		the choice goes to the booking page as a seating preference that the committee confirms.
 	*/
 	const W = 1000;
-	const H = 720;
-	const stage = { x: 360, y: 28, w: 280, h: 64 };
-	const floor = { x: 370, y: 250, w: 260, h: 230 };
+	const H = 780;
+	// The stage opens straight onto the céilí dance floor, and the tables circle the floor.
+	const floor = { x: 385, y: 230, w: 230, h: 260 };
+	const stage = { x: 365, y: 150, w: 270, h: 80 };
+	const centre = { x: 500, y: floor.y + floor.h / 2 };
 	const SEAT_R = 42;
+	const REACH = 52; // a table with its chairs
 
 	type Table = { n: number; x: number; y: number };
-	const tables: Table[] = (() => {
-		const out: Table[] = [];
-		let n = 1;
-		for (let y = 170; y <= 660; y += 112) {
-			for (let x = 90; x <= 910; x += 116) {
-				const nearFloor = x > floor.x - 70 && x < floor.x + floor.w + 70 && y > floor.y - 80 && y < floor.y + floor.h + 60;
-				const nearStage = y < stage.y + stage.h + 70 && x > stage.x - 60 && x < stage.x + stage.w + 60;
-				if (!nearFloor && !nearStage) out.push({ n: n++, x, y });
-			}
+
+	/** Points spaced evenly along an ellipse, starting at the top and going clockwise. */
+	function ring(rx: number, ry: number, count: number) {
+		const steps = 2000;
+		const pts: { x: number; y: number }[] = [];
+		let length = 0;
+		const lens = [0];
+		for (let i = 1; i <= steps; i++) {
+			const a0 = ((i - 1) / steps) * Math.PI * 2;
+			const a1 = (i / steps) * Math.PI * 2;
+			length += Math.hypot(rx * (Math.sin(a1) - Math.sin(a0)), ry * (Math.cos(a1) - Math.cos(a0)));
+			lens.push(length);
 		}
-		return out;
-	})();
+		for (let k = 0; k < count; k++) {
+			const target = ((k + 0.5) / count) * length;
+			const i = lens.findIndex((l) => l >= target);
+			const a = (i / steps) * Math.PI * 2;
+			pts.push({ x: centre.x + rx * Math.sin(a), y: centre.y - ry * Math.cos(a) });
+		}
+		return pts;
+	}
+
+	const clearOfStage = (p: { x: number; y: number }) =>
+		!(p.y < stage.y + stage.h + REACH - 8 && p.x > stage.x - REACH && p.x < stage.x + stage.w + REACH);
+
+	const tables: Table[] = [...ring(255, 200, 12), ...ring(425, 318, 20)]
+		.filter(clearOfStage)
+		.map((p, i) => ({ n: i + 1, x: Math.round(p.x), y: Math.round(p.y) }));
 
 	const seatPos = (t: Table, i: number) => {
 		const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
@@ -36,7 +55,7 @@
 	let selected = $state<{ table: number; seat: number | null } | null>(null);
 	let hovered = $state<number | null>(null);
 	let lit = $state(false);
-	let glow = $state({ x: 500, y: 360 });
+	let glow = $state({ x: 500, y: 390 });
 	let svgEl: SVGSVGElement;
 
 	onMount(() => {
@@ -60,7 +79,7 @@
 			: resolve('/tickets')
 	);
 
-	const dist = (t: Table) => Math.hypot(t.x - (floor.x + floor.w / 2), t.y - (floor.y + floor.h / 2));
+	const dist = (t: Table) => Math.hypot(t.x - centre.x, t.y - centre.y);
 </script>
 
 <div class="ballroom">
@@ -88,7 +107,7 @@
 		<circle cx={glow.x} cy={glow.y} r="220" fill="url(#spot)" class="spot" />
 
 		<rect x={stage.x} y={stage.y} width={stage.w} height={stage.h} rx="6" class="stage" />
-		<text x={W / 2} y={stage.y + 40} class="label">Stage and band</text>
+		<text x={W / 2} y={stage.y + 46} class="label">Stage and band</text>
 
 		<rect x={floor.x} y={floor.y} width={floor.w} height={floor.h} rx="4" fill="url(#parquet)" class="floor" />
 		<text x={floor.x + floor.w / 2} y={floor.y + floor.h / 2 + 6} class="label floor-label">Céilí dance floor</text>
@@ -135,7 +154,7 @@
 			</g>
 		{/each}
 
-		<text x="40" y={H - 28} class="label entrance">Entrance</text>
+		<text x={W / 2} y={H - 22} class="label">Entrance</text>
 	</svg>
 
 	<div class="tray" aria-live="polite">
@@ -192,10 +211,6 @@
 	.floor-label {
 		fill: #fff6dc;
 		font: 22px var(--display);
-	}
-	.entrance {
-		text-anchor: start;
-		font-size: 15px;
 	}
 	.table {
 		cursor: pointer;

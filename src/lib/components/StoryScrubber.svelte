@@ -9,9 +9,19 @@
 	let i = $state(0);
 	const s = $derived(stories[i]);
 	const last = stories.length - 1;
+	let touched = $state(false);
+
+	// Each story's panel takes a colour from the two flags: Irish green and orange, then Ethiopian yellow and red.
+	const tones = ['#169b62', '#e8792b', '#f4c430', '#c8372d'];
+	const tone = $derived(tones[Math.round((i / last) * (tones.length - 1))]);
+	const go = (k: number) => ((i = k), (touched = true));
 </script>
 
 <div class="scrubber">
+	<div class="hint">
+		<p>Drag the diamond, or tap a date, to travel through the story.</p>
+		<p class="count">Story {i + 1} of {stories.length}</p>
+	</div>
 	<div class="track">
 		<input
 			type="range"
@@ -19,6 +29,8 @@
 			max={last}
 			step="1"
 			bind:value={i}
+			class:untouched={!touched}
+			oninput={() => (touched = true)}
 			aria-label="Choose a moment in the Ireland and Ethiopia story"
 			aria-valuetext="{s.when}: {s.title}"
 			style="--p:{(i / last) * 100}%"
@@ -26,7 +38,7 @@
 		<ol class="stops">
 			{#each stories as st, k}
 				<li style="--x:{(k / last) * 100}%">
-					<button type="button" class:on={k === i} class:done={k < i} onclick={() => (i = k)} aria-label="{st.when}: {st.title}">
+					<button type="button" class:on={k === i} class:done={k < i} onclick={() => go(k)} aria-label="{st.when}: {st.title}">
 						<span>{st.when}</span>
 					</button>
 				</li>
@@ -35,7 +47,7 @@
 	</div>
 
 	{#key i}
-		<article class="moment" class:has-image={!!s.image}>
+		<article class="moment" class:has-image={!!s.image} style="--tone:{tone}">
 			<div class="moment-body">
 				<p class="moment-when">{s.when}</p>
 				<h3>{s.title}</h3>
@@ -43,8 +55,8 @@
 				{#if s.pending && isDraft()}<p><span class="ph">{s.pending}</span></p>{/if}
 				<Sources sources={s.sources} />
 				<div class="moment-nav">
-					<button type="button" class="btn btn-line btn-small" disabled={i === 0} onclick={() => (i -= 1)}>Earlier</button>
-					<button type="button" class="btn btn-saffron btn-small" disabled={i === last} onclick={() => (i += 1)}>Later</button>
+					<button type="button" class="btn btn-line btn-small" disabled={i === 0} onclick={() => go(i - 1)}>Earlier</button>
+					<button type="button" class="btn btn-saffron btn-small" disabled={i === last} onclick={() => go(i + 1)}>Later</button>
 					<a href={resolve('/stories/[slug]', { slug: s.slug })}>Share this story</a>
 				</div>
 			</div>
@@ -57,6 +69,43 @@
 	.scrubber {
 		display: grid;
 		gap: 36px;
+	}
+	.hint {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 6px 20px;
+		margin-bottom: -10px;
+	}
+	.hint p {
+		margin: 0;
+		color: var(--on-dark);
+		font-weight: 600;
+	}
+	.hint .count {
+		color: var(--saffron);
+		font-variant-numeric: tabular-nums;
+	}
+	input.untouched::-webkit-slider-thumb {
+		animation: beckon 1.6s ease-in-out infinite;
+	}
+	input.untouched::-moz-range-thumb {
+		animation: beckon 1.6s ease-in-out infinite;
+	}
+	@keyframes beckon {
+		0%,
+		100% {
+			box-shadow: 0 0 0 2px var(--saffron), 0 0 0 2px rgba(242, 178, 39, 0.6);
+		}
+		50% {
+			box-shadow: 0 0 0 2px var(--saffron), 0 0 0 14px rgba(242, 178, 39, 0);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		input.untouched::-webkit-slider-thumb,
+		input.untouched::-moz-range-thumb {
+			animation: none;
+		}
 	}
 	.track {
 		position: relative;
@@ -179,6 +228,12 @@
 		grid-template-columns: minmax(0, 64ch);
 		gap: 40px;
 		animation: arrive 0.35s ease-out;
+		background: color-mix(in srgb, var(--tone) 14%, #fffdf6);
+		color: var(--ink);
+		border-left: 8px solid var(--tone);
+		border-radius: 6px;
+		padding: clamp(22px, 4vw, 40px);
+		transition: background 0.3s;
 	}
 	.moment.has-image {
 		grid-template-columns: minmax(0, 58ch) 260px;
@@ -201,13 +256,21 @@
 	}
 	.moment-when {
 		font: 1.6rem var(--display);
-		color: var(--saffron);
+		color: color-mix(in srgb, var(--tone) 65%, #1a1a1a);
+		margin: 0;
+	}
+	.moment h3 {
+		color: var(--emerald-deep);
+	}
+	.moment-nav :global(.btn-line) {
+		border-color: var(--emerald);
+		color: var(--emerald);
 	}
 	.moment h3 {
 		font-size: clamp(2rem, 4.4vw, 3rem);
 	}
 	.moment-body > p {
-		color: var(--on-dark-muted);
+		color: #2d3a34;
 		font-size: 1.08rem;
 	}
 	.moment-nav {
@@ -218,7 +281,7 @@
 		margin-top: 6px;
 	}
 	.moment-nav a {
-		color: var(--on-dark);
+		color: var(--emerald);
 		font-weight: 600;
 	}
 	.moment :global(.moment-img) {
@@ -229,10 +292,10 @@
 		display: block;
 	}
 	.moment :global(.cite) {
-		color: var(--on-dark-muted);
+		color: var(--muted);
 	}
 	.moment :global(.cite a) {
-		color: var(--on-dark);
+		color: var(--emerald);
 	}
 	@media (max-width: 820px) {
 		.moment.has-image {

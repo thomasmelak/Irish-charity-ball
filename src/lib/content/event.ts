@@ -16,8 +16,8 @@ export const event = {
 	/** This year's charity partner. Replace with the name once announced. */
 	charityPartner: tbc("this year's charity partner") as Copy,
 	instagram: {
-		handle: '@irishsocietyethiopia',
-		url: 'https://www.instagram.com/irishsocietyethiopia/'
+		handle: '@irishballethiopia',
+		url: 'https://www.instagram.com/irishballethiopia/'
 	},
 	contactEmail: null as string | null,
 	storiesEmail: null as string | null,

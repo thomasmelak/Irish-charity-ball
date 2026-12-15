@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { event } from '#lib/content/event.ts';
-	import { footerSponsors } from '#lib/content/sponsors.ts';
+	import { footerSponsors, sponsors2027 } from '#lib/content/sponsors.ts';
 	import Tbc from './Tbc.svelte';
 	import { tbc } from '#lib/content/types.ts';
 </script>
@@ -16,7 +16,7 @@
 				{#if event.contactEmail}<a href="mailto:{event.contactEmail}">{event.contactEmail}</a>{:else}<Tbc value={tbc('committee email')} />{/if}
 				<br />Instagram <a href={event.instagram.url} target="_blank" rel="noopener">{event.instagram.handle}</a>
 			</span>
-			<span>With thanks to our 2026 sponsors, including {footerSponsors}. <Tbc value={tbc('2027 sponsors and logos')} fallback="" /></span>
+			<span>Supported in 2027 by {sponsors2027.map((s) => s.name).join(', ')}. With thanks to our 2026 sponsors, including {footerSponsors}.</span>
 		</div>
 		<div style="display:grid;gap:6px;align-content:start">
 			<a href={resolve("/tickets")}>Book tickets</a>
