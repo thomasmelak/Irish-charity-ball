@@ -31,3 +31,15 @@ export const pastSponsors = [
 ];
 
 export const footerSponsors = 'Sheraton Addis, Heineken, Dashen Bank, Jameson, IDS, Pepsi, Marathon and Makush Gallery';
+
+/**
+ * This year's sponsors, shown large on the home page and in the footer.
+ * To add a logo: put the file (SVG or PNG, ideally on a transparent background) in static/sponsors/
+ * and set `logo` to its file name. Without a logo the sponsor's name is shown instead.
+ * Order is the order on the page, so list the headline partner first.
+ */
+export type Sponsor = { name: string; level?: Copy; logo?: string; url?: string };
+
+export const sponsors2027: Sponsor[] = [
+	{ name: 'Dashen Bank', level: tbc('sponsor level') }
+];

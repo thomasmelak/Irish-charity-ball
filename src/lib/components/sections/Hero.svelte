@@ -13,9 +13,9 @@
 			<p class="presents">{event.society} presents</p>
 			<h1>St. Patrick’s Day Charity Ball 2027</h1>
 			<p class="greet">
-				<span lang="ga">Fáilte</span>
+				<span lang="ga" class="ga">Fáilte</span>
 				<span lang="am" class="am">እንኳን ደህና መጡ</span>
-				<span>Welcome</span>
+				<span class="en">Welcome</span>
 			</p>
 			<dl class="facts">
 				<div><dt>Date</dt><dd>{event.dateLabel}</dd></div>

@@ -81,9 +81,16 @@ body.clean .ph::after{content:""}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:48px 56px}
 .hero-copy{display:grid;gap:20px;min-width:0}
 .presents{font-size:1.05rem;color:var(--saffron)}
+/* the welcome, in Irish, Amharic and English: each word takes a turn in the light */
+.greet{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;margin:0;font-family:var(--display);font-size:clamp(1.6rem,2.3vw,1.9rem);line-height:1.15}
+.greet span{padding-right:.5em;position:relative;color:var(--g);opacity:.45;transition:opacity .6s,transform .6s;animation:greet 7.5s infinite;animation-delay:calc(var(--i) * 2.5s)}
+.greet span:not(:last-child)::after{content:"";position:absolute;right:.16em;top:50%;width:.2em;height:.2em;transform:rotate(45deg);background:var(--saffron);opacity:.7}
+.greet .ga{--g:#7fdcaa;--i:0}
+.greet .am{--g:var(--eth-yellow);--i:1;font-family:var(--ethiopic);font-size:.82em;font-weight:600}
+.greet .en{--g:#fff;--i:2}
+@keyframes greet{0%,40%{opacity:1}55%,100%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.greet span{animation:none;opacity:1}}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1}
-.greet{display:flex;gap:8px 22px;flex-wrap:wrap;font-family:var(--display);font-size:1.3rem;color:var(--on-dark-muted)}
-.greet .am{font-family:var(--ethiopic);font-size:1.15rem;color:var(--on-dark)}
 .facts{display:flex;flex-wrap:wrap;gap:0;margin:0;border-block:1px solid rgba(243,246,241,.25)}
 .facts div{padding:10px 20px 10px 0}
 .facts div + div{padding-left:20px;border-left:1px solid rgba(243,246,241,.25)}
@@ -98,6 +105,7 @@ body.clean .hero .ph{background:none;border-color:transparent;color:inherit}
 .link-on-dark{color:var(--on-dark);font-weight:600;text-underline-offset:4px}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:32px;padding-block:36px 44px}}
 .facts div:nth-child(3){flex-basis:100%;padding-left:0;border-left:0;border-top:1px solid rgba(243,246,241,.25)}
+@media (max-width:560px){.facts div,.facts div + div{flex-basis:100%;padding-left:0;border-left:0}.facts div + div{border-top:1px solid rgba(243,246,241,.25)}}
 
 
 /* proverb */
@@ -265,3 +273,26 @@ fieldset.field{border:0;padding:0;margin:0}
 .order-lines dt{color:var(--muted)}
 .order-lines dd{margin:0;font-weight:600}
 .linkish{background:none;border:0;padding:0;margin-left:8px;font:inherit;color:var(--emerald);text-decoration:underline;cursor:pointer}
+
+/* all stories */
+.story-index{padding-block:56px 88px}
+.story-index h1{font-size:clamp(2.4rem,6vw,3.8rem);margin-bottom:14px}
+.story-index .lede{margin-bottom:48px}
+.story-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 48px;counter-reset:story}
+.story-cards li{display:grid;align-content:start;gap:10px;padding-top:18px;border-top:2px solid rgba(243,246,241,.22);position:relative}
+.story-cards li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;transform:rotate(45deg);background:var(--saffron)}
+.story-cards .when{margin:0;font-family:var(--display);color:var(--saffron);font-size:1.05rem}
+.story-cards h2{font-size:1.6rem}
+.story-cards h2 a{color:var(--on-dark);text-decoration:none}
+.story-cards h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.story-cards p{margin:0;color:var(--on-dark-muted)}
+.story-cards .read{color:var(--on-dark);font-weight:600;text-underline-offset:4px;justify-self:start}
+.story-index .fact-note{margin-top:56px}
+
+/* previous and next story */
+.story-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.story-nav a{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--emerald);font-family:var(--display);font-size:1.2rem;line-height:1.2}
+.story-nav a:hover{border-color:var(--emerald)}
+.story-nav span{font-family:var(--body);font-size:.85rem;color:var(--muted)}
+.story-nav .next{grid-column:2;text-align:right}
+@media (max-width:560px){.story-nav{grid-template-columns:1fr}.story-nav .next{grid-column:1;text-align:left}}

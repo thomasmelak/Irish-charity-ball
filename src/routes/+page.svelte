@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Meta from '#lib/components/Meta.svelte';
 	import Hero from '#lib/components/sections/Hero.svelte';
+	import SponsorWall from '#lib/components/sections/SponsorWall.svelte';
 	import Tickets from '#lib/components/sections/Tickets.svelte';
 	import Charities from '#lib/components/sections/Charities.svelte';
 	import Stories from '#lib/components/sections/Stories.svelte';
@@ -12,6 +13,7 @@
 
 <Meta />
 <Hero />
+<SponsorWall />
 <Tickets />
 <Charities />
 <Stories />

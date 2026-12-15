@@ -24,9 +24,20 @@
 		{#each s.paragraphs as p}<p>{p}</p>{/each}
 		{#if s.pending && isDraft()}<p><span class="ph">{s.pending}</span></p>{/if}
 		<Sources sources={s.sources} />
+		<nav class="story-nav" aria-label="More stories">
+			{#if data.prev}
+				<a class="prev" href={resolve('/stories/[slug]', { slug: data.prev.slug })}>
+					<span>Previous story</span>{data.prev.title}
+				</a>
+			{/if}
+			{#if data.next}
+				<a class="next" href={resolve('/stories/[slug]', { slug: data.next.slug })}>
+					<span>Next story</span>{data.next.title}
+				</a>
+			{/if}
+		</nav>
 		<div class="cta-row">
 			<a class="btn btn-emerald" href={resolve('/tickets')}>Book your tickets</a>
-			<a class="btn btn-plain" href={resolve('/stories/[slug]', { slug: data.next.slug })}>Next story: {data.next.title}</a>
 		</div>
 	</div>
 </article>
